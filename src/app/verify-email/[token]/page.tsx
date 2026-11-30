@@ -1,3 +1,4 @@
+import { AuthNote } from "../../../components/auth/auth-note";
 import { VerifyEmailConfirm } from "./_components/verify-email-confirm";
 
 export const instant = false;
@@ -15,12 +16,8 @@ export default async function VerifyEmailPage({ params }: { params: Promise<{ to
   const { token } = await params;
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm slip p-6">
-        <h1 className="page-title">Verify your email</h1>
-        <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
-        <VerifyEmailConfirm token={token} />
-      </div>
-    </div>
+    <AuthNote title="Verify your email">
+      <VerifyEmailConfirm token={token} />
+    </AuthNote>
   );
 }

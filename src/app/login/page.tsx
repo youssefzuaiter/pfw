@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthNote } from "../../components/auth/auth-note";
 import { isRegistrationOpen } from "../../server/env";
 import { LoginForm } from "./_components/login-form";
 
@@ -18,29 +19,30 @@ export default async function LoginPage({
   const accountDeleted = params.deleted === "1";
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm slip p-6">
-        <h1 className="page-title">Sign in</h1>
-        <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
-        {accountDeleted && (
-          <p role="status" className="mt-3 rounded-md border border-border bg-elevated px-3 py-2 text-sm text-fg">
-            Your account and its data were deleted.
-          </p>
-        )}
-        <LoginForm redirectTo={from} />
-        {/* Only while sign-up is open (REGISTRATION_OPEN, env.ts): otherwise the link leads to a closed page. */}
-        {isRegistrationOpen() && (
-          <p className="mt-4 text-center text-sm text-muted">
+    <AuthNote
+      title="Sign in"
+      subtitle="Your accounts, in one place."
+      footer={
+        /* Only while sign-up is open (REGISTRATION_OPEN, env.ts): otherwise the link leads to a closed page. */
+        isRegistrationOpen() ? (
+          <>
             No account?{" "}
             <Link
               href="/register"
-              className="text-accent-ink underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Register
             </Link>
-          </p>
-        )}
-      </div>
-    </div>
+          </>
+        ) : undefined
+      }
+    >
+      {accountDeleted && (
+        <p role="status" className="mt-4 rounded-md border border-engrave/30 bg-note-deep px-3 py-2 text-center text-sm text-fg">
+          Your account and its data were deleted.
+        </p>
+      )}
+      <LoginForm redirectTo={from} />
+    </AuthNote>
   );
 }

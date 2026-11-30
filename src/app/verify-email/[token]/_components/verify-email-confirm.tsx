@@ -50,7 +50,7 @@ export function VerifyEmailConfirm({ token }: { token: string }) {
         <p className="text-sm text-fg">Your email address has been verified.</p>
         <Link
           href="/dashboard"
-          className="text-sm text-accent-ink underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="text-sm text-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Go to dashboard
         </Link>

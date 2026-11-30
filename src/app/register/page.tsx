@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthNote } from "../../components/auth/auth-note";
 import { isRegistrationOpen } from "../../server/env";
 import { RegisterForm } from "./_components/register-form";
 
@@ -8,7 +9,7 @@ function SignInLink() {
   return (
     <Link
       href="/login"
-      className="text-accent-ink underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="text-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       Sign in
     </Link>
@@ -24,29 +25,17 @@ function SignInLink() {
 export default function RegisterPage() {
   const open = isRegistrationOpen();
 
-  return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm slip p-6">
-        {open ? (
-          <>
-            <h1 className="page-title">Create your account</h1>
-            <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
-            <RegisterForm />
-            <p className="mt-4 text-center text-sm text-muted">
-              Already have an account? <SignInLink />
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 className="page-title">Sign-up is closed</h1>
-            <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
-            <p className="mt-4 text-sm text-fg">This is a private app, and new accounts can&rsquo;t be created here.</p>
-            <p className="mt-4 text-center text-sm text-muted">
-              Already have an account? <SignInLink />
-            </p>
-          </>
-        )}
-      </div>
-    </div>
+  const footer = (
+    <>
+      Already have an account? <SignInLink />
+    </>
+  );
+
+  return open ? (
+    <AuthNote title="Create your account" subtitle="Takes a minute. You choose what to connect." footer={footer}>
+      <RegisterForm />
+    </AuthNote>
+  ) : (
+    <AuthNote title="Sign-up is closed" subtitle="This is a private app, and new accounts can’t be created here." footer={footer} />
   );
 }
