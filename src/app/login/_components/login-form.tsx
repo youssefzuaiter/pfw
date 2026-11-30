@@ -365,7 +365,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
           </label>
           <Link
             href="/forgot-password"
-            className="text-xs text-accent-ink underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="text-xs text-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Forgot password?
           </Link>
@@ -397,7 +397,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
         type="button"
         onClick={handlePasskeySignIn}
         disabled={isSubmitting}
-        className="uv-btn-press flex items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+        className="uv-btn-press flex items-center justify-center gap-2 rounded-md border border-engrave/40 px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-note-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
       >
         {isSubmitting && <Spinner />}
         Sign in with Passkey
