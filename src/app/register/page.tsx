@@ -26,10 +26,10 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-lg border border-border bg-surface p-6">
+      <div className="w-full max-w-sm slip p-6">
         {open ? (
           <>
-            <h1 className="font-display text-xl font-semibold text-fg">Create your account</h1>
+            <h1 className="page-title">Create your account</h1>
             <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
             <RegisterForm />
             <p className="mt-4 text-center text-sm text-muted">
@@ -38,7 +38,7 @@ export default function RegisterPage() {
           </>
         ) : (
           <>
-            <h1 className="font-display text-xl font-semibold text-fg">Sign-up is closed</h1>
+            <h1 className="page-title">Sign-up is closed</h1>
             <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
             <p className="mt-4 text-sm text-fg">This is a private app, and new accounts can&rsquo;t be created here.</p>
             <p className="mt-4 text-center text-sm text-muted">

@@ -415,7 +415,7 @@ export function VaultDashboard({ status }: { status: VaultDashboardProps }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={status.status} />
           {status.status === "ACTIVE" && status.lastActivityAt && status.inactivityThresholdDays && (
@@ -455,8 +455,8 @@ export function VaultDashboard({ status }: { status: VaultDashboardProps }) {
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4">
+        <h2 className="slip-label">
           Beneficiaries ({status.thresholdShares} of {status.totalShares} needed)
         </h2>
         <ul className="mt-2 flex flex-col gap-1">
@@ -686,8 +686,8 @@ export function VaultDashboard({ status }: { status: VaultDashboardProps }) {
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">Emergency documents</h2>
+      <section className="slip p-4">
+        <h2 className="mb-2 slip-label">Emergency documents</h2>
 
         {status.documents.length === 0 && <p className="text-sm text-muted">No documents yet.</p>}
         <ul className="flex flex-col gap-2">

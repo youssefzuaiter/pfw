@@ -38,9 +38,9 @@ export function RecurringCalendar({ calendar, basePath, currentMonthKey, noun }:
   const { paid, due, notCharged } = calendar.counts;
 
   return (
-    <section aria-labelledby={`${noun}-calendar-heading`} className="rounded-lg border border-border bg-surface p-4">
+    <section aria-labelledby={`${noun}-calendar-heading`} className="slip p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`${noun}-calendar-heading`} className="text-xs font-medium uppercase tracking-wide text-muted">
+        <h2 id={`${noun}-calendar-heading`} className="slip-label">
           Calendar · {calendar.monthLabel}
         </h2>
         <nav aria-label={`Choose a month for the ${noun} calendar`} className="flex items-center gap-1.5">
@@ -101,7 +101,7 @@ export function RecurringCalendar({ calendar, basePath, currentMonthKey, noun }:
         </div>
       </div>
 
-      <h3 className="mb-2 mt-4 text-xs font-medium uppercase tracking-wide text-muted md:mt-5">Day by day</h3>
+      <h3 className="mb-2 mt-4 slip-label md:mt-5">Day by day</h3>
       {busyDays.length === 0 ? (
         <p className="text-sm text-muted">No {noun} fall in {calendar.monthLabel}.</p>
       ) : (

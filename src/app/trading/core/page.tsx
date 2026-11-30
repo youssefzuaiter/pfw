@@ -38,7 +38,7 @@ export default async function CoreAgentPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold text-fg">Long-term core</h1>
+        <h1 className="page-title">Long-term core</h1>
         <TradingNav active="core" />
       </div>
 
@@ -58,9 +58,9 @@ export default async function CoreAgentPage() {
           {data.account && (
             <>
               <CoreAccountCard account={data.account} />
-              <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="core-allocation-heading">
+              <section className="slip p-4" aria-labelledby="core-allocation-heading">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h2 id="core-allocation-heading" className="text-sm font-medium uppercase tracking-wide text-muted">
+                  <h2 id="core-allocation-heading" className="slip-label">
                     Holdings against target
                   </h2>
                   <CurrencyToggle />
@@ -70,8 +70,8 @@ export default async function CoreAgentPage() {
             </>
           )}
 
-          <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="core-equity-heading">
-            <h2 id="core-equity-heading" className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">
+          <section className="slip p-4" aria-labelledby="core-equity-heading">
+            <h2 id="core-equity-heading" className="mb-3 slip-label">
               Account value over time
             </h2>
             <CoreEquityChart points={data.equity.points} summary={data.equity.summary} benchmark={data.equity.benchmark} />
@@ -79,15 +79,15 @@ export default async function CoreAgentPage() {
 
           <CoreOpenPlanCard plan={data.openPlan} />
 
-          <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="core-history-heading">
-            <h2 id="core-history-heading" className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">
+          <section className="slip p-4" aria-labelledby="core-history-heading">
+            <h2 id="core-history-heading" className="mb-3 slip-label">
               Plan history
             </h2>
             <CorePlanHistory plans={data.plans} openPlan={data.openPlan} />
           </section>
 
-          <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="core-journal-heading">
-            <h2 id="core-journal-heading" className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">
+          <section className="slip p-4" aria-labelledby="core-journal-heading">
+            <h2 id="core-journal-heading" className="mb-3 slip-label">
               Journal
             </h2>
             <CoreJournalFeed events={data.events} hiddenCount={data.hiddenEventCount} />

@@ -10,10 +10,10 @@
  * (rather than allowlisting all of `layout.tsx`) so the guard still
  * protects everything else in that file.
  *
- * This is the app's actual dark-navy brand color (`--pfw-bg`'s dark
+ * This is the app's actual dark bill-green brand color (`--pfw-bg`'s
  * value), not `/trading`'s separately-fixed neutral palette — a PWA's
  * theme color applies to the whole installed app, not one subtree.
  * `manifest.json` can't import this constant (it's static JSON, not
  * TypeScript) — update both by hand if this ever changes.
  */
-export const PWA_THEME_COLOR = "#080e1c";
+export const PWA_THEME_COLOR = "#08180f";

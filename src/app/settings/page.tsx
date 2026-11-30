@@ -67,12 +67,12 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="border-b border-border pb-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Settings</h1>
+        <h1 className="page-title">Settings</h1>
         <p className="mt-1 text-sm text-muted">{user.displayName} — {user.email}</p>
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Security</h2>
+        <h2 className="slip-label">Security</h2>
         <div className="mt-2 flex flex-col gap-3">
           <EmailVerificationPanel initialVerified={user.emailVerified !== null} />
           <MfaPanel initialEnabled={mfaStatus.enabled} initialPending={mfaStatus.pending} />
@@ -82,21 +82,21 @@ export default async function SettingsPage() {
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Preferences</h2>
+        <h2 className="slip-label">Preferences</h2>
         <div className="mt-2">
           <PreferencesForm initial={initialPreferences} />
         </div>
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Notifications</h2>
+        <h2 className="slip-label">Notifications</h2>
         <div className="mt-2">
           <PhoneAlertsPanel initial={phoneAlerts} />
         </div>
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Connections</h2>
+        <h2 className="slip-label">Connections</h2>
         <div className="mt-2">
           <Link
             href="/settings/open-banking"
@@ -108,14 +108,14 @@ export default async function SettingsPage() {
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Your data</h2>
+        <h2 className="slip-label">Your data</h2>
         <div className="mt-2">
           <ExportDataPanel />
         </div>
       </div>
 
       <div>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Danger zone</h2>
+        <h2 className="slip-label">Danger zone</h2>
         <div className="mt-2">
           <DeleteAccountPanel
             totpEnabled={mfaStatus.enabled}
@@ -127,7 +127,7 @@ export default async function SettingsPage() {
 
       {isOperator && (
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Operations</h2>
+          <h2 className="slip-label">Operations</h2>
           <div className="mt-2">
             <Link
               href="/settings/ops"

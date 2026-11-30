@@ -41,7 +41,7 @@ export function PageSkeleton({
         {Array.from({ length: cardCount }).map((_, index) => (
           <div
             key={index}
-            className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4"
+            className="flex flex-col gap-3 slip p-4"
           >
             <div className="h-4 w-1/3 animate-pulse rounded bg-elevated" />
             <div className="h-8 w-1/2 animate-pulse rounded bg-elevated" />

@@ -128,11 +128,11 @@ export function MonteCarloWidget({
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Probability of portfolio survival</p>
-            <p className="font-display text-3xl font-semibold tracking-tight text-fg">
+            <p className="slip-label">Probability of portfolio survival</p>
+            <p className="font-numeral text-3xl font-bold text-fg">
               {probabilityPercent.toFixed(1)}%{" "}
               <span className="text-base font-normal text-muted">to age {data.input.endAge}</span>
             </p>
@@ -152,8 +152,8 @@ export function MonteCarloWidget({
         {error && <p className="mt-2 text-xs text-negative">{error}</p>}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Assumptions</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Assumptions</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <label className="flex flex-col gap-1">
             <span className="flex justify-between text-xs font-medium text-muted">
@@ -224,8 +224,8 @@ export function MonteCarloWidget({
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Projected net worth range</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Projected net worth range</h2>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>

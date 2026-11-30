@@ -1,8 +1,8 @@
 /** The mirror exists but the router has never reported: how to connect it. */
 export function CoreEmptyState() {
   return (
-    <section className="rounded-lg border border-border bg-surface p-4">
-      <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Not connected yet</h2>
+    <section className="slip p-4">
+      <h2 className="slip-label">Not connected yet</h2>
       <p className="mt-2 text-sm text-fg">
         The long-term core has not reported to this account. It starts the first time its router runs with{" "}
         <code className="font-tabular-figures">CORE_PFW_SYNC_URL</code> pointing at this site&rsquo;s{" "}
@@ -20,7 +20,7 @@ export function CoreEmptyState() {
 export function CoreUnavailable() {
   return (
     <section className="rounded-lg border border-signature/40 bg-signature/10 p-4">
-      <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Not set up on this deployment</h2>
+      <h2 className="slip-label">Not set up on this deployment</h2>
       <p className="mt-2 text-sm text-fg">
         The tables this page reads have not been created here yet. Apply the <code className="font-tabular-figures">core_agent_mirror</code>{" "}
         migration; until then the router keeps its place and its journal, and nothing is lost.

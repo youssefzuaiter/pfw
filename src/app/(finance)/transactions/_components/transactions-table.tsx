@@ -111,7 +111,7 @@ export function TransactionsTable({
 
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-lg border border-border bg-surface md:block">
+      <div className="hidden overflow-x-auto slip md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
@@ -179,7 +179,7 @@ export function TransactionsTable({
 
       <ul className="flex flex-col gap-3 md:hidden">
         {rows.map((row) => (
-          <li key={row.id} className="rounded-lg border border-border bg-surface p-4">
+          <li key={row.id} className="slip p-4">
             <div className="flex items-start justify-between gap-2">
               {selectable && (
                 <input

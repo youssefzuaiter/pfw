@@ -111,15 +111,15 @@ export function SuggestedBudgetsPanel({
 
   if (done !== null) {
     return (
-      <section role="status" className="rounded-lg border border-border bg-surface p-4 text-sm text-fg">
+      <section role="status" className="slip p-4 text-sm text-fg">
         Set {done} {done === 1 ? "envelope" : "envelopes"} for {month}. You can change any of them below.
       </section>
     );
   }
 
   return (
-    <section aria-labelledby="suggested-heading" className="rounded-lg border border-border bg-surface p-4">
-      <h2 id="suggested-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+    <section aria-labelledby="suggested-heading" className="slip p-4">
+      <h2 id="suggested-heading" className="slip-label">
         Suggested budgets
       </h2>
       <p className="mt-1 text-sm text-muted">

@@ -87,7 +87,7 @@ export default async function TransactionsPage({
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Transactions</h1>
+        <h1 className="page-title">Transactions</h1>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/transactions/rules"

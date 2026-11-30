@@ -86,14 +86,14 @@ export function RecoveryPortal({ token, initialStatus }: { token: string; initia
 
   if (!status.found) {
     return (
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <p className="text-sm text-negative">This recovery link is invalid or has been revoked.</p>
       </section>
     );
   }
 
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
+    <section className="flex flex-col gap-4 slip p-4">
       <p className="text-sm text-fg">
         Hello, <span className="font-medium">{status.beneficiaryLabel}</span>.
       </p>

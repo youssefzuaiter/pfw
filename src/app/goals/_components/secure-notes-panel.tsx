@@ -250,7 +250,7 @@ export function SecureNotesPanel({ isSetUp, salt, iterations, canaryCiphertext, 
   // Already unlocked this session.
   if (unlocked && mode !== "rotate") {
     return (
-      <section className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface p-3 text-sm">
+      <section className="flex flex-wrap items-center gap-2 slip p-3 text-sm">
         <Badge variant="positive">Secure notes unlocked</Badge>
         {statusMessage && <span className="text-xs text-muted">{statusMessage}</span>}
         {legacyNoteCount > 0 && (
@@ -284,7 +284,7 @@ export function SecureNotesPanel({ isSetUp, salt, iterations, canaryCiphertext, 
 
   if (unlocked && mode === "rotate") {
     return (
-      <section className="rounded-lg border border-border bg-surface p-3">
+      <section className="slip p-3">
         <form onSubmit={handleRotateSubmit} className="flex flex-wrap items-end gap-2">
           <div className="flex flex-col gap-1">
             <label htmlFor="zk-rotate-current" className="text-xs font-medium text-muted">
@@ -351,7 +351,7 @@ export function SecureNotesPanel({ isSetUp, salt, iterations, canaryCiphertext, 
 
   if (mode === "idle") {
     return (
-      <section className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface p-3 text-sm">
+      <section className="flex flex-wrap items-center gap-2 slip p-3 text-sm">
         <Badge variant="neutral">Secure notes locked</Badge>
         <p className="text-xs text-muted">
           {isSetUp
@@ -371,7 +371,7 @@ export function SecureNotesPanel({ isSetUp, salt, iterations, canaryCiphertext, 
 
   if (mode === "setup") {
     return (
-      <section className="rounded-lg border border-border bg-surface p-3">
+      <section className="slip p-3">
         <form onSubmit={handleSetup} className="flex flex-wrap items-end gap-2">
           <div className="flex flex-col gap-1">
             <label htmlFor="zk-passphrase" className="text-xs font-medium text-muted">
@@ -424,7 +424,7 @@ export function SecureNotesPanel({ isSetUp, salt, iterations, canaryCiphertext, 
   }
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-3">
+    <section className="slip p-3">
       <form onSubmit={handleUnlock} className="flex flex-wrap items-end gap-2">
         <div className="flex flex-col gap-1">
           <label htmlFor="zk-unlock-passphrase" className="text-xs font-medium text-muted">

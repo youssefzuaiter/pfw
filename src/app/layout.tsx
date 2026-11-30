@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Rubik, IBM_Plex_Mono } from "next/font/google";
+import { Rubik, IBM_Plex_Mono, Bodoni_Moda, Cinzel } from "next/font/google";
 import { headers } from "next/headers";
 import { CommandPalette } from "../components/CommandPalette";
 import { CopilotSidebar } from "../components/copilot/copilot-sidebar";
@@ -25,6 +25,21 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
 });
 
+// The Safe-to-Spend note's two printed faces: a high-contrast numeral face
+// for the big figure and engraved Roman capitals for its labels, the way a
+// banknote sets them. Used only by `safe-to-spend-note.tsx`.
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-bodoni",
+  weight: ["700", "800"],
+  subsets: ["latin"],
+});
+
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  weight: ["600"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "PFW",
   description: "Personal finance operating system and simulated trading dashboard.",
@@ -47,7 +62,7 @@ export const metadata: Metadata = {
 // separate `Viewport` export in a recent Next major — `metadata.themeColor`
 // is deprecated (verified against this exact installed Next version's
 // own type declarations, not assumed from older docs). Matches
-// `manifest.json`'s own `theme_color` — the app's actual dark-navy brand
+// `manifest.json`'s own `theme_color` — the app's actual dark bill-green brand
 // (`--pfw-bg`'s dark value), not `/trading`'s separately-fixed neutral
 // palette, since a PWA's theme color applies to the whole installed app,
 // not one subtree.
@@ -85,7 +100,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const reporting = isAuthenticated ? await resolveReportingContext() : ILS_REPORTING;
 
   return (
-    <html lang="en" className={`${rubik.variable} ${ibmPlexMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${rubik.variable} ${ibmPlexMono.variable} ${bodoniModa.variable} ${cinzel.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-bg pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-fg md:flex-row">
         <ReportingCurrencyProvider value={reporting}>
           <OfflineBanner />

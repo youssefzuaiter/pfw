@@ -130,7 +130,7 @@ export function MfaPanel({ initialEnabled, initialPending }: Props) {
 
   if (recoveryCodes) {
     return (
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <h3 className="text-sm font-semibold text-fg">Two-factor authentication enabled</h3>
         <RecoveryCodesReveal codes={recoveryCodes} onAcknowledge={handleAcknowledgeRecoveryCodes} />
       </section>
@@ -139,7 +139,7 @@ export function MfaPanel({ initialEnabled, initialPending }: Props) {
 
   if (mode === "setup") {
     return (
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <h3 className="text-sm font-semibold text-fg">Set up two-factor authentication</h3>
         <p className="mt-1 text-xs text-muted">
           Scan this QR code with an authenticator app (Google Authenticator, Authy, 1Password, …), then enter the
@@ -207,7 +207,7 @@ export function MfaPanel({ initialEnabled, initialPending }: Props) {
 
   if (mode === "disable") {
     return (
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <h3 className="text-sm font-semibold text-fg">Disable two-factor authentication</h3>
         <p className="mt-1 text-xs text-muted">
           Enter your password to confirm. This will sign every other device out.
@@ -247,7 +247,7 @@ export function MfaPanel({ initialEnabled, initialPending }: Props) {
   }
 
   return (
-    <section className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface p-3 text-sm">
+    <section className="flex flex-wrap items-center gap-2 slip p-3 text-sm">
       <Badge variant={enabled ? "positive" : "neutral"}>
         {enabled ? "Two-factor enabled" : "Two-factor disabled"}
       </Badge>

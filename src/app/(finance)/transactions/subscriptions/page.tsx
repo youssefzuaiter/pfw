@@ -81,7 +81,7 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Subscriptions</h1>
+        <h1 className="page-title">Subscriptions</h1>
         <Link
           href="/transactions"
           className="rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted hover:bg-elevated-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -112,8 +112,8 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
 
       <RecurringCalendar calendar={calendar} basePath="/transactions/subscriptions" currentMonthKey={resolveCalendarMonth(undefined, now)} noun="subscriptions" />
 
-      <section aria-labelledby="coming-up-heading" className="rounded-lg border border-border bg-surface p-4">
-        <h2 id="coming-up-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section aria-labelledby="coming-up-heading" className="slip p-4">
+        <h2 id="coming-up-heading" className="mb-3 slip-label">
           Coming up in the next {UPCOMING_DAYS} days
         </h2>
         {upcoming.length === 0 ? (
@@ -133,8 +133,8 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
         )}
       </section>
 
-      <section aria-labelledby="your-subscriptions-heading" className="rounded-lg border border-border bg-surface p-4">
-        <h2 id="your-subscriptions-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section aria-labelledby="your-subscriptions-heading" className="slip p-4">
+        <h2 id="your-subscriptions-heading" className="mb-3 slip-label">
           Added by you ({manualItems.length})
         </h2>
         {manualItems.length === 0 ? (
@@ -158,8 +158,8 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
         </section>
       )}
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">
           Detected from statements ({detected.length})
         </h2>
         {detected.length === 0 ? (

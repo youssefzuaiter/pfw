@@ -29,7 +29,7 @@ export function AddItemPanel({
   }
 
   return (
-    <section aria-label={`Add a ${words.noun}`} className="rounded-lg border border-border bg-surface p-4">
+    <section aria-label={`Add a ${words.noun}`} className="slip p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-xl text-sm text-muted">{help}</p>
         <button

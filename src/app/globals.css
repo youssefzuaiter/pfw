@@ -18,6 +18,14 @@
  * `--pfw-elevated`/`--pfw-elevated-hover` for the two surface steps the
  * raw palette had that the token set lacked.
  *
+ * THE PFW NOTE PALETTE (AGENTS.md §3uuuu): the app is bill green, the
+ * way a banknote is. Dark bill green ground, a gold accent like the numeral
+ * on the $100 note, warm paper-white text. Every pairing below was measured
+ * with the WCAG formula before it was chosen (tightest: muted on elevated
+ * hover 5.39:1; everything else is 6:1 or better). `--pfw-note` and
+ * `--pfw-engrave` are the two extra tokens the dashboard's Safe-to-Spend
+ * "note" needs: the printed face of the note and its engraved line work.
+ *
  * A single, permanent theme. The System/Light/Dark toggle was removed
  * at the user's request (`ff5cad8`) at a time when, because of the
  * drift above, these tokens had almost no surface area left to toggle;
@@ -29,32 +37,28 @@
  * which was deleted rather than left as dead, unreachable CSS.
  */
 :root {
-  --pfw-bg: #101a33;
-  --pfw-surface: #182645;
+  --pfw-bg: #0a1f14;
+  --pfw-surface: #11271b;
   /* The raised/control surface — inputs, selects, chips, secondary
      buttons — sitting ON a surface card, plus its hover level (palette
-     re-tokenization pass, AGENTS.md §3vv). The raw slate palette these
-     replace had three surface steps (950/900/800) and a hover step (700)
-     where the token set had two; each value below was chosen by
-     MEASURING the slate palette's own lifts with the WCAG formula and
-     reproducing them in this hue, not by eye:
-       surface -> elevated  1.26:1 (slate 900 -> 800 was 1.22:1)
-       elevated -> hover    1.25:1 (slate 800 -> 700 was 1.41:1 — deliberately
-                            less, so muted text stays AA mid-hover: 4.55:1;
-                            slate's own hover step would have been 4.20:1)
-     Text on elevated: fg 10.48:1, muted 5.67:1 (the slate pairing it
-     replaces was 5.71:1), accent 6.22:1, positive 6.17:1. `negative` on
-     elevated is 4.29:1 — no element pairs the two today, and the e2e
-     axe suite is what would catch one. */
-  --pfw-elevated: #243660;
-  --pfw-elevated-hover: #2f4570;
-  --pfw-fg: #eef1f7; /* 15.24:1 vs bg, 13.24:1 vs surface */
-  --pfw-muted: #a9b4c7; /* 8.25:1 vs bg, 7.16:1 vs surface */
-  --pfw-border: #253654; /* muted-on-border-as-fill (Badge's "neutral" variant): 5.79:1 */
-  --pfw-accent: #5ec8f2; /* 9.05:1 vs bg; bg-accent/10 pill: 7.48:1 over bg, 6.41:1 over surface */
-  --pfw-positive: #34d399; /* 8.97:1 vs bg */
-  --pfw-negative: #f87171; /* 6.24:1 vs bg */
-  --pfw-signature: #fbbf24; /* 10.33:1 vs bg */
+     re-tokenization pass, AGENTS.md §3vv). Measured lifts, as in §3vv:
+       surface -> elevated  1.20:1
+       elevated -> hover    1.25:1
+     Text on elevated: fg 11.64:1, muted 6.71:1, accent 7.98:1,
+     positive 6.82:1, negative 6.41:1. On hover: muted 5.39:1. */
+  --pfw-elevated: #1a3626;
+  --pfw-elevated-hover: #234632;
+  --pfw-fg: #eef3e8; /* 15.28:1 vs bg, 14.00:1 vs surface */
+  --pfw-muted: #a8bfaf; /* 8.81:1 vs bg, 8.07:1 vs surface */
+  --pfw-border: #1e3b2b; /* muted-on-border-as-fill (Badge's "neutral" variant): 6.26:1 */
+  --pfw-accent: #e6c770; /* gold: 10.47:1 vs bg; bg-accent/10 pill: 8.50:1 over bg, 7.72:1 over surface; bg text on a gold fill: 10.47:1 */
+  --pfw-positive: #5fd08f; /* 8.95:1 vs bg */
+  --pfw-negative: #ff9a8d; /* 8.42:1 vs bg */
+  --pfw-signature: #f4a259; /* warning orange: 8.33:1 vs bg; deliberately not the gold accent */
+  /* The printed face of the Safe-to-Spend note, and its engraved line work. */
+  --pfw-note: #14402a; /* fg 10.36:1, muted 5.98:1, accent 7.11:1 on it */
+  --pfw-note-deep: #0e301f; /* accent 8.74:1 on it */
+  --pfw-engrave: #a9d1b4; /* 6.94:1 on the note */
 }
 
 @theme inline {
@@ -69,11 +73,16 @@
   --color-positive: var(--pfw-positive);
   --color-negative: var(--pfw-negative);
   --color-signature: var(--pfw-signature);
+  --color-note: var(--pfw-note);
+  --color-note-deep: var(--pfw-note-deep);
+  --color-engrave: var(--pfw-engrave);
   --color-ring: var(--pfw-accent);
 
   --font-display: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   --font-tabular: var(--font-ibm-plex-mono), ui-monospace, "SF Mono", monospace;
+  --font-numeral: var(--font-bodoni), Georgia, serif;
+  --font-caps: var(--font-cinzel), "Times New Roman", serif;
 }
 
 body {
@@ -270,4 +279,190 @@ body {
   width: 0 !important;
   height: 0 !important;
   overflow: visible !important;
+}
+
+/*
+ * The Safe-to-Spend note (AGENTS.md §3uuuu, `safe-to-spend-note.tsx`).
+ *
+ * Its allocation ribbon is hatched, like engraving, not flat colour, so the
+ * parts read apart by pattern as well as shade. Each part gets its own
+ * hatch; the free part is solid gold. All colours come from the tokens.
+ */
+.note-hatch-card {
+  background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--pfw-engrave) 60%, transparent) 0 1px, transparent 1px 5px);
+}
+.note-hatch-envelopes {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--pfw-engrave) 80%, transparent) 0 1px, transparent 1px 4px);
+}
+.note-hatch-bills {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--pfw-engrave) 85%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--pfw-engrave) 85%, transparent) 0 1px, transparent 1px 4px);
+}
+.note-hatch-debts {
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--pfw-engrave) 85%, transparent) 0 2px, transparent 2px 5px);
+}
+.note-hatch-goals {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--pfw-engrave) 90%, transparent) 1px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+/* The time slider: a gold line with a gold bead, large enough to grab. */
+.note-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: grab;
+  margin: 0;
+}
+.note-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.note-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--pfw-accent);
+  border-radius: 2px;
+}
+.note-range::-moz-range-track {
+  height: 2px;
+  background: var(--pfw-accent);
+  border-radius: 2px;
+}
+.note-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: var(--pfw-accent);
+  border: 4px solid var(--pfw-note);
+  box-shadow: 0 0 0 2px var(--pfw-accent), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.note-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pfw-accent);
+  border: 4px solid var(--pfw-note);
+  box-shadow: 0 0 0 2px var(--pfw-accent);
+}
+.note-range:focus-visible {
+  outline: 2px solid var(--pfw-accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* A bill that has been paid gets stamped. Transform and opacity only. */
+@keyframes uv-stamp {
+  from {
+    transform: rotate(-10deg) scale(2.4);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-10deg) scale(1);
+    opacity: 1;
+  }
+}
+.uv-stamp {
+  animation: uv-stamp 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+/*
+ * THE PFW NOTE, ON EVERY SCREEN (AGENTS.md §3vvvv).
+ *
+ * Four small primitives carry the banknote look past the dashboard's one
+ * card, so a screen picks it up by using the shared class, never by copying
+ * decoration:
+ *
+ *   .slip        a card: a security-printed paper slip. A double rule (the
+ *                outer border plus a hairline inside it), and an engraved
+ *                ring pattern fading in from the top-right corner.
+ *   .slip-label  a card's small heading: engraved Roman capitals.
+ *   .page-title  a screen's title: the same capitals, a short gold rule.
+ *   th           table headers get the same capitals, so a ledger reads as
+ *                one printed form.
+ *
+ * Everything is a stylesheet rule on tokens: no inline styles (the CSP drops
+ * them, §3x) and no hex (the guard). Decoration is `aria-hidden` by nature
+ * (a pseudo-element) and never carries meaning. The ring layer is faint
+ * (5% of the engraving colour) so text on a slip keeps the contrast measured
+ * for the plain surface.
+ */
+.slip {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--pfw-surface);
+  border: 1px solid var(--pfw-border);
+  border-radius: 0.375rem;
+  box-shadow:
+    inset 0 0 0 3px var(--pfw-surface),
+    inset 0 0 0 4px color-mix(in srgb, var(--pfw-border) 70%, transparent);
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 0.25rem;
+  background-image: repeating-radial-gradient(
+    circle at 100% 0,
+    transparent 0 9px,
+    color-mix(in srgb, var(--pfw-engrave) 5%, transparent) 9px 10px
+  );
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 55%);
+  mask-image: radial-gradient(circle at 100% 0, #000, transparent 55%);
+}
+
+.slip-label {
+  font-family: var(--font-caps);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pfw-muted);
+}
+
+.page-title {
+  display: inline-block;
+  font-family: var(--font-caps);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--pfw-fg);
+}
+.page-title::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-top: 0.4rem;
+  background: var(--pfw-accent);
+  border-radius: 1px;
+}
+
+th {
+  font-family: var(--font-caps);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The page itself: a barely-there engraved cross-hatch, like security paper. */
+body {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    color-mix(in srgb, var(--pfw-engrave) 3%, transparent) 14px 15px
+  );
+  background-attachment: fixed;
+}
+
+/* Headline figures use the note's own numeral face (Bodoni), lining and tabular so columns of them still align. */
+.font-numeral {
+  font-variant-numeric: lining-nums tabular-nums;
 }

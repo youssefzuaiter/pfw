@@ -145,7 +145,7 @@ export function PasskeyPanel() {
 
   if (!isSupported) {
     return (
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <h3 className="text-sm font-semibold text-fg">Passkeys</h3>
         <p className="mt-1 text-xs text-muted">Your browser doesn&rsquo;t support passkeys.</p>
       </section>
@@ -153,7 +153,7 @@ export function PasskeyPanel() {
   }
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-4">
+    <section className="slip p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-fg">Passkeys</h3>
         {!isAdding && (

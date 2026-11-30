@@ -10596,10 +10596,127 @@ rate limiter writes a bucket row, §3uu). One forgotten browser tab was enough.
   dropped, each of the three intervals put back, the trigger key ignored.
 - **No migration.**
 
+## 3uuuu. The PFW Note: a bill-green app and a Safe-to-Spend note (ad hoc)
+
+Friends who saw the app said the colours, the layout and the whole look
+had to go. Four standalone concepts were prototyped as throwaway pages
+(`docs/design-concepts/`, A to D, uncommitted); the user picked A, the
+"PFW Note", and asked for it in the app. This is the first slice: the palette
+for the whole app, and the Safe-to-Spend figure at the top of `/dashboard`
+printed as a banknote.
+
+- **Palette: the app is bill green now** (`globals.css`). Navy (§3kk) is gone.
+  Ground `#0a1f14`, surfaces and the raised control steps in the same hue, warm
+  paper-white text, a gold accent (the numeral on the $100 note), `positive`
+  green, `negative` rose, and `signature` (the warning tier) moved to orange so it
+  is not confused with the gold accent. Two extra tokens for the note,
+  `--pfw-note` (its printed face) and `--pfw-engrave` (its line work), plus
+  `--pfw-note-deep`. Every pairing was measured with the WCAG formula before
+  being chosen (muted on elevated hover 5.39:1 is the tightest; the rest are 6:1
+  or better); the numbers are in the token comments. The PWA theme colour
+  (`pwa-theme-color.ts`, `manifest.json`) follows. The theme toggle stays gone.
+- **Fonts**: Bodoni Moda (the figure) and Cinzel (engraved capitals) through
+  `next/font`, exposed as `font-numeral` and `font-caps`. Only the note uses them.
+- **`src/lib/note-timeline.ts`** (pure, tested): what the rest of the month does
+  to the money, from the figures `computeSafeToSpend` already produced. THE
+  INVARIANT, pinned by a test over every day: paying a bill that was already
+  counted does not change safe to spend, because cash falls by the whole bill and
+  the same amount leaves the reserved side (the envelope-held part leaves the
+  envelope reserve, the rest leaves "bills to come").
+  `safe(day) = safe(today) - spent(day) + incomeArrived(day)`. Expected income is
+  not in today's figure and lands on the slider on its day. An overdue bill is
+  placed tomorrow (late is not paid). The daily allowance is floored, so it never
+  promises more than the figure holds. All integer agorot; non-integers throw.
+- **`SafeToSpendNote`** (`dashboard/_components/safe-to-spend-note.tsx`, client)
+  replaces `SafeToSpendCard`, which is deleted; its working moved to
+  `SafeToSpendBreakdown`, shown on the note. A slider walks from today to month
+  end, bills are stamped PAID on their day, a checkbox spends the daily allowance
+  each day, and a sentence says what happened (`aria-live`). The figure rolls
+  between values (`useRollingNumber`, whole numbers only, and the first render is
+  the target so server and client agree). Cash and net worth sit in the corners and
+  move with the slider.
+- **What `tests/e2e/safe-to-spend.spec.ts` pins stays true**: a region named
+  "Safe to spend" (`aria-labelledby="safe-to-spend-heading"`), a visible
+  `safe-to-spend-value` whose text is the figure, the breakdown behind "How this
+  is calculated", and ZERO `[style]` attributes inside the card. That last one
+  rules out dynamic inline styles, including the CSSOM hook (it leaves a `style`
+  attribute in the DOM), so the ribbon's widths are one of 100 literal
+  `w-[N%]` classes Tailwind can see, and the figure is sized by container-query
+  units (`cqw`) and by how many characters it has, so a seven-figure shekel
+  balance fits instead of being clipped.
+- **The engraving** (`EngravingCanvas`, `src/lib/engraving.ts`): spirograph
+  rosettes behind the figure, the way note printers build security patterns. Pure
+  geometry in the lib (the curves close; they stay within their bound; tested).
+  The canvas reads its two colours from the tokens, draws itself in, turns slowly,
+  swings wider the freer the cash is, paints at most 30 times a second, stops when
+  the tab is hidden or the note is off screen, and with reduced motion is drawn
+  once and redrawn only when the data changes. `aria-hidden`: everything it hints
+  at is also in text.
+- **Hatched ribbon**: the cash split into card, envelopes, bills, debts, goals and
+  the free part, as engraving-style hatches (`note-hatch-*` in `globals.css`) so
+  the parts read apart by pattern, not shade alone. The free part is solid gold.
+- **Verified**: `npm run check` (typecheck, lint, 2,780 tests, every guard: no raw
+  hex, no raw palette classes, focus-visible). 23 timeline tests, 7 engraving, 5
+  rolling-number, 21 note component tests. Mutation-checked: a paid bill left in
+  "bills to come", a rounded allowance, an overdue bill landing today, income that
+  never arrives, and a bill stamped a day late were each caught; a sixth change
+  was an equivalent mutant (the ribbon already filters non-positive parts), so the
+  redundant `Math.max` was removed instead. In a real browser against the local
+  database: the dashboard in green, the slider by keyboard (a 6-day month: ₪104,708.90 over
+  4 days left is ₪26,177.22 a day, as shown), bills stamped on Nov 27 with "bills
+  to come" falling ₪899 to ₪680 and safe to spend unmoved, no hydration or React
+  errors, zero inline styles in the section, and no horizontal overflow at 375 px.
+- **Known limitations**: only this one card was redesigned; the rest of the
+  dashboard (and every other screen) is restyled by the new tokens but keeps its
+  old layout. The concept's three "paper slip" columns are not built. The seeded
+  demo month has no pending bills, so the slider has nothing to walk through there
+  (the test above added five by hand through `POST /api/recurring-bills`; that is
+  local data). The engraving's canvas drawing is not unit-tested (jsdom has no
+  canvas); its geometry and its reduced-motion path are. The `/trading` desk uses
+  these tokens too and was not re-checked by eye.
+- **Branch hygiene**: the unfinished Copilot-on-production fix (`isCopilotConfigured`)
+  was parked with `git stash` (two entries: tracked changes, and its untracked guard
+  test) so this branch carries none of it; restore both when returning to it.
+
+## 3vvvv. The Note look on every screen (ad hoc)
+
+Follow-up to §3uuuu: "continue with this theme to all the pages."
+The dashboard's Safe-to-Spend card was the only banknote-styled
+surface; every other screen had only picked up the new colours. Rather than restyle 35
+pages by hand, four shared primitives in `globals.css` carry the look, and the
+repeated class strings were swapped for them mechanically (~76 files).
+
+- **`.slip`** replaces `rounded-lg border border-border bg-surface` (108 uses):
+  a double rule (the border plus an inset hairline) and an engraved ring
+  pattern fading in from the top-right corner (a `::before` layer, 5% of the
+  engraving colour, so text keeps the contrast measured for the plain
+  surface). Popovers and toasts (`shadow-lg`) and the coloured-border
+  variants are deliberately left alone.
+- **`.slip-label`** replaces the small-caps card headings
+  (`text-xs|sm font-medium uppercase tracking-wide text-muted`): Cinzel
+  capitals. **`.page-title`** replaces every screen's `<h1>` (Cinzel capitals
+  and a short gold rule). Global **`th`** rule: table headers use the same
+  capitals, so a ledger reads as one printed form.
+- **`.font-numeral`** (Bodoni) now sets the headline figures: net worth,
+  month spent, trends, available to budget, the Monte Carlo probability.
+  Table and ledger figures stay in the mono face so columns align.
+- **The page** has a barely-there cross-hatch (3% engraving colour, `body`
+  background), and the sidebar has a printed "PFW" mark and a gold
+  left-edge marker on the active item.
+- No inline styles, no hex, no raw palette classes: the guard tests pass.
+- **Verified**: typecheck, lint, 2,103 unit/component tests; the axe audit on
+  all 18 screens plus the Safe-to-Spend specs (21/21, run with the installed
+  Chromium through a throwaway config, no download); in the browser on
+  dashboard, transactions, budgets, goals and assets at 1280px, and 375px with
+  no horizontal overflow.
+- **Not done**: the auth pages and the trading desk only pick this up through
+  the shared classes (they keep their own layouts); the concept's "paper
+  slip" columns and per-screen layout changes are not built.
+
 ## 4. Design system (Phase 0)
 
 - **Tokens** (`src/app/globals.css`; originally light/dark each authored
-  explicitly, now one permanent dark theme — `ff5cad8`): `--pfw-bg`,
+  explicitly, now one permanent dark theme — `ff5cad8`; bill green since §3uuuu): `--pfw-bg`,
   `--pfw-surface`, `--pfw-elevated`/`--pfw-elevated-hover` (the raised
   control surface and its hover step, added in §3vv), `--pfw-fg`,
   `--pfw-muted`, `--pfw-border`, `--pfw-accent`, `--pfw-positive`,

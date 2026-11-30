@@ -112,7 +112,7 @@ export function TransferMatchesPanel({ matches }: { matches: TransferMatchView[]
   }
 
   const doneNote = done && (
-    <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4 text-sm">
+    <div role="status" className="flex flex-wrap items-center justify-between gap-3 slip p-4 text-sm">
       <p className="text-fg">
         {undone
           ? "Those transfers were unmarked."
@@ -136,7 +136,7 @@ export function TransferMatchesPanel({ matches }: { matches: TransferMatchView[]
       <div className="flex flex-col gap-3">
         {doneNote}
         {error && <p role="alert" className="text-sm text-negative">{error}</p>}
-        <p className="rounded-lg border border-border bg-surface p-6 text-center text-sm text-muted">
+        <p className="slip p-6 text-center text-sm text-muted">
           No transfers found. A transfer shows up here when money leaves one of your accounts and the same amount arrives in another within three days.
         </p>
       </div>
@@ -175,7 +175,7 @@ export function TransferMatchesPanel({ matches }: { matches: TransferMatchView[]
         </div>
       </div>
 
-      <ul className="rounded-lg border border-border bg-surface">
+      <ul className="slip">
         {matches.map((m) => {
           const label = `${m.outLabel || "Payment"} from ${m.outAccount} to ${m.inAccount}`;
           return (

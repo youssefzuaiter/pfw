@@ -22,7 +22,7 @@ import { NetWorthHero } from "./_components/net-worth-hero";
 import { OpenBankingSyncCard } from "./_components/open-banking-sync-card";
 import { QuickLinksGrid } from "./_components/quick-links-grid";
 import { RunwayForecastChart } from "./_components/runway-forecast-chart";
-import { SafeToSpendCard } from "./_components/safe-to-spend-card";
+import { SafeToSpendNote } from "./_components/safe-to-spend-note";
 import { SpendingAnomalyAlert } from "./_components/spending-anomaly-alert";
 
 // This screen is entirely live, per-user financial data — never a
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Dashboard</h1>
+        <h1 className="page-title">Dashboard</h1>
         <BackendStatusBadge />
       </div>
       <ReportingRateNote />
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
 
       <SpendingAnomalyAlert transactions={spendingAnomaly.transactions} windowEndDateKey={spendingAnomaly.windowEndDateKey} />
 
-      {safeToSpend ? <SafeToSpendCard {...safeToSpend} /> : null}
+      {safeToSpend ? <SafeToSpendNote {...safeToSpend} netWorthAgorot={Number(data.netWorth.netWorth)} /> : null}
 
       {/*
         The Attention Feed's insight count varies a lot run to run (from
@@ -126,8 +126,8 @@ export default async function DashboardPage() {
 
       <OpenBankingSyncCard data={openBankingSync} />
 
-      <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="cash-flow-heading">
-        <h2 id="cash-flow-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4" aria-labelledby="cash-flow-heading">
+        <h2 id="cash-flow-heading" className="mb-3 slip-label">
           60-day forecast: bills and average spending
         </h2>
         <CashFlowChart
@@ -147,15 +147,15 @@ export default async function DashboardPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="category-spend-heading">
-          <h2 id="category-spend-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+        <section className="slip p-4" aria-labelledby="category-spend-heading">
+          <h2 id="category-spend-heading" className="mb-3 slip-label">
             Category spending — this month
           </h2>
           <CategoryDonut breakdown={data.categorySpendBreakdown.map((c) => ({ categoryName: c.categoryName, amount: c.amountReporting }))} />
         </section>
 
-        <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="income-expense-heading">
-          <h2 id="income-expense-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+        <section className="slip p-4" aria-labelledby="income-expense-heading">
+          <h2 id="income-expense-heading" className="mb-3 slip-label">
             Income vs. expense
           </h2>
           <IncomeExpenseChart

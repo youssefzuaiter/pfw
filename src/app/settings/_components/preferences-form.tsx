@@ -150,7 +150,7 @@ export function PreferencesForm({ initial }: { initial: PreferencesFormData }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-lg border border-border bg-surface p-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6 slip p-4">
       <div>
         <h3 className="text-sm font-semibold text-fg">Currency display</h3>
         <div className="mt-2 flex flex-col gap-1">

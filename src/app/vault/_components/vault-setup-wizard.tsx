@@ -232,7 +232,7 @@ export function VaultSetupWizard() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-lg border border-border bg-surface p-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5 slip p-4">
       <div className="flex flex-col gap-1">
         <label htmlFor="dms-passphrase" className="text-xs font-medium text-muted">
           Recovery passphrase

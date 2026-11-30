@@ -21,7 +21,7 @@ function freshnessBadge(freshness: Ready["freshness"]): { variant: BadgeVariant;
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted">{label}</dt>
+      <dt className="slip-label">{label}</dt>
       <dd className="text-sm text-fg">{children}</dd>
     </div>
   );
@@ -43,9 +43,9 @@ export function CoreStatusCard({ data }: { data: Ready }) {
   const behind = status ? status.journal.entries - mirroredEntries : 0;
 
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4" aria-labelledby="core-status-heading">
+    <section className="flex flex-col gap-4 slip p-4" aria-labelledby="core-status-heading">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id="core-status-heading" className="mr-2 text-sm font-medium uppercase tracking-wide text-muted">
+        <h2 id="core-status-heading" className="mr-2 slip-label">
           Router
         </h2>
         <Badge variant={fresh.variant}>{fresh.text}</Badge>

@@ -24,7 +24,7 @@ export default async function OpenBankingSettingsPage() {
         <Link href="/settings" className="text-xs text-accent underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           ← Settings
         </Link>
-        <h1 className="mt-1 font-display text-xl font-semibold text-fg">Open Banking</h1>
+        <h1 className="mt-1 page-title">Open Banking</h1>
         <p className="mt-1 text-sm text-muted">
           Connect European bank accounts via a simulated PSD2-style API and sync their transactions automatically.
         </p>

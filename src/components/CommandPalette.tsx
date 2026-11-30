@@ -162,7 +162,7 @@ export function CommandPalette({ nonce }: { nonce?: string }) {
           <CommandList className="max-h-80 overflow-y-auto p-2">
             <CommandEmpty className="px-2 py-6 text-center text-sm text-muted">No matching screen.</CommandEmpty>
             {navQuery.trim().length > 0 && (
-              <CommandGroup heading="Ask" className="text-xs font-medium uppercase tracking-wide text-muted [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
+              <CommandGroup heading="Ask" className="slip-label [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
                 <CommandItem
                   value={`ask-ai-cfo-${navQuery}`}
                   onSelect={() => askAiCfo(navQuery)}
@@ -173,7 +173,7 @@ export function CommandPalette({ nonce }: { nonce?: string }) {
                 </CommandItem>
               </CommandGroup>
             )}
-            <CommandGroup heading="Go to" className="text-xs font-medium uppercase tracking-wide text-muted [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
+            <CommandGroup heading="Go to" className="slip-label [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
               {DESTINATIONS.map((destination) => {
                 const Icon = destination.icon;
                 return (
@@ -211,7 +211,7 @@ export function CommandPalette({ nonce }: { nonce?: string }) {
           <div className="flex-1 overflow-y-auto px-3 py-3">
             {messages.map((message) => (
               <div key={message.id} className="mb-3 text-sm text-fg">
-                <div className="mb-0.5 text-xs font-medium uppercase tracking-wide text-muted">
+                <div className="mb-0.5 slip-label">
                   {message.role === "user" ? "You" : "AI CFO"}
                 </div>
                 {message.parts.map((part, index) =>

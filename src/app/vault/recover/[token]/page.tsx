@@ -17,7 +17,7 @@ export default async function RecoveryPortalPage({ params }: { params: Promise<{
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="border-b border-border pb-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Emergency Vault Recovery</h1>
+        <h1 className="page-title">Emergency Vault Recovery</h1>
         <p className="mt-1 text-sm text-muted">
           You&apos;ve received a recovery link for someone&apos;s Emergency Vault. You&apos;ll also need the share
           value they gave you separately — this link alone cannot unlock anything.

@@ -25,7 +25,7 @@ export default async function AgentActivityPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold text-fg">Agent Activity</h1>
+        <h1 className="page-title">Agent Activity</h1>
         <TradingNav active="agent" />
       </div>
 
@@ -34,12 +34,12 @@ export default async function AgentActivityPage() {
         relayed from its FastAPI process through this app&rsquo;s own server every few seconds.
       </p>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <AgentTelemetryTerminal />
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Predicted move % — history</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Predicted move % — history</h2>
         <AgentPredictedMoveChart rows={scenarioMetrics} />
         <p className="mt-2 text-xs text-muted">
           Every scenario the agent has evaluated, recorded via its webhook to this app&rsquo;s own database — persists

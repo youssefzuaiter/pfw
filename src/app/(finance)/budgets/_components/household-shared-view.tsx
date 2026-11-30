@@ -59,8 +59,8 @@ export function HouseholdSharedView({
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Shared envelopes</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Shared envelopes</h2>
         {envelopeAllocations.length === 0 ? (
           <p className="text-sm text-muted">No envelopes shared into this household yet.</p>
         ) : (
@@ -80,9 +80,9 @@ export function HouseholdSharedView({
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-muted">Shared accounts</h2>
+          <h2 className="slip-label">Shared accounts</h2>
           {bankAccounts.some((a) => a.currency !== reportingCurrency) && <CurrencyToggle />}
         </div>
         {bankAccounts.length === 0 ? (
@@ -114,8 +114,8 @@ export function HouseholdSharedView({
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Shared categories</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Shared categories</h2>
         {categories.length === 0 ? (
           <p className="text-sm text-muted">No categories shared into this household yet.</p>
         ) : (

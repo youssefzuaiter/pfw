@@ -13,8 +13,8 @@ export default async function CategoriesPage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
-      <h1 className="font-display text-xl font-semibold text-fg">Categories</h1>
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <h1 className="page-title">Categories</h1>
+      <section className="slip p-4">
         <CreateCategoryForm />
       </section>
       {/*
@@ -26,7 +26,7 @@ export default async function CategoriesPage() {
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {categories.map((category) => (
           <li key={category.id}>
-            <TiltCard className="flex h-full flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4">
+            <TiltCard className="flex h-full flex-wrap items-center justify-between gap-3 slip p-4">
               <div>
                 <p className="flex items-center gap-2 font-medium text-fg">
                   {category.name}

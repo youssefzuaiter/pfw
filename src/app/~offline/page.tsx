@@ -80,7 +80,7 @@ export default function OfflinePage() {
         )}
       </div>
 
-      <h1 className="font-display text-xl font-semibold text-fg">
+      <h1 className="page-title">
         {isBackOnline ? "Connection restored" : "You’re offline"}
       </h1>
 

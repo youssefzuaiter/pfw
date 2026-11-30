@@ -71,9 +71,9 @@ export function PlanIntent({ plan }: { plan: CorePlan }) {
  */
 export function CoreOpenPlanCard({ plan }: { plan: CorePlan | null }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="core-open-plan-heading">
+    <section className="flex flex-col gap-3 slip p-4" aria-labelledby="core-open-plan-heading">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id="core-open-plan-heading" className="mr-2 text-sm font-medium uppercase tracking-wide text-muted">
+        <h2 id="core-open-plan-heading" className="mr-2 slip-label">
           Open plan
         </h2>
         {plan && <Badge variant={PLAN_STATUS_VARIANT[plan.status]}>{PLAN_STATUS_LABEL[plan.status]}</Badge>}

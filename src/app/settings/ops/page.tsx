@@ -48,14 +48,14 @@ export default async function OpsStatusPage() {
         >
           ← Settings
         </Link>
-        <h1 className="mt-1 font-display text-xl font-semibold text-fg">Operations</h1>
+        <h1 className="mt-1 page-title">Operations</h1>
         <p className="mt-1 text-sm text-muted">
           What this deployment is running and whether its scheduled jobs are actually keeping up.
         </p>
       </div>
 
-      <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="ops-deployment">
-        <h2 id="ops-deployment" className="text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4" aria-labelledby="ops-deployment">
+        <h2 id="ops-deployment" className="slip-label">
           Deployment
         </h2>
         <dl className="mt-2 flex flex-col gap-2 text-sm">
@@ -80,8 +80,8 @@ export default async function OpsStatusPage() {
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="ops-encryption">
-        <h2 id="ops-encryption" className="text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4" aria-labelledby="ops-encryption">
+        <h2 id="ops-encryption" className="slip-label">
           Encryption key
         </h2>
         <dl className="mt-2 flex flex-col gap-2 text-sm">
@@ -109,8 +109,8 @@ export default async function OpsStatusPage() {
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="ops-syncs">
-        <h2 id="ops-syncs" className="text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4" aria-labelledby="ops-syncs">
+        <h2 id="ops-syncs" className="slip-label">
           Scheduled data syncs
         </h2>
         <div className="mt-2 flex flex-col gap-1">
@@ -129,8 +129,8 @@ export default async function OpsStatusPage() {
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="ops-alerting">
-        <h2 id="ops-alerting" className="text-xs font-medium uppercase tracking-wide text-muted">
+      <section className="slip p-4" aria-labelledby="ops-alerting">
+        <h2 id="ops-alerting" className="slip-label">
           Alerting
         </h2>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">

@@ -69,7 +69,7 @@ export default async function MonthlyReviewPage({
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Monthly review</h1>
+        <h1 className="page-title">Monthly review</h1>
         <nav aria-label="Choose a month" className="flex items-center gap-2">
           <Link href="/trends" className={linkClass}>
             Spending trends
@@ -94,13 +94,13 @@ export default async function MonthlyReviewPage({
       </div>
 
       {isEmpty ? (
-        <p className="rounded-lg border border-border bg-surface p-4 text-sm text-muted">
+        <p className="slip p-4 text-sm text-muted">
           Nothing was recorded for {formatMonthKey(monthKey)}. Import a statement for this month to see its review.
         </p>
       ) : (
         <>
-          <section aria-labelledby="totals-heading" className="rounded-lg border border-border bg-surface p-4">
-            <h3 id="totals-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+          <section aria-labelledby="totals-heading" className="slip p-4">
+            <h3 id="totals-heading" className="mb-3 slip-label">
               Money in and out
             </h3>
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -123,8 +123,8 @@ export default async function MonthlyReviewPage({
             <p className="mt-3 text-xs text-muted">Transfers between your own accounts are left out.</p>
           </section>
 
-          <section aria-labelledby="categories-heading" className="rounded-lg border border-border bg-surface p-4">
-            <h3 id="categories-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+          <section aria-labelledby="categories-heading" className="slip p-4">
+            <h3 id="categories-heading" className="mb-3 slip-label">
               Where the money went
             </h3>
             {shares.length === 0 ? (
@@ -141,8 +141,8 @@ export default async function MonthlyReviewPage({
           </section>
 
           {largestExpenses.length > 0 && (
-            <section aria-labelledby="largest-heading" className="rounded-lg border border-border bg-surface p-4">
-              <h3 id="largest-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+            <section aria-labelledby="largest-heading" className="slip p-4">
+              <h3 id="largest-heading" className="mb-3 slip-label">
                 Largest expenses
               </h3>
               <ul className="flex flex-col divide-y divide-border">
@@ -175,8 +175,8 @@ export default async function MonthlyReviewPage({
         </>
       )}
 
-      <section aria-labelledby="net-worth-heading" className="rounded-lg border border-border bg-surface p-4">
-        <h3 id="net-worth-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section aria-labelledby="net-worth-heading" className="slip p-4">
+        <h3 id="net-worth-heading" className="mb-3 slip-label">
           Net worth
         </h3>
         {report.netWorth ? (
@@ -197,8 +197,8 @@ export default async function MonthlyReviewPage({
       </section>
 
       {report.core && (
-        <section aria-labelledby="core-heading" className="rounded-lg border border-border bg-surface p-4">
-          <h3 id="core-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+        <section aria-labelledby="core-heading" className="slip p-4">
+          <h3 id="core-heading" className="mb-3 slip-label">
             Long-term core (paper account)
           </h3>
           <p className="text-sm text-fg">
