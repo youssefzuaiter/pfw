@@ -76,8 +76,8 @@ export function ApplyRulesPanel() {
   }
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="apply-rules-heading">
-      <h2 id="apply-rules-heading" className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
+    <section className="slip p-4" aria-labelledby="apply-rules-heading">
+      <h2 id="apply-rules-heading" className="mb-1 slip-label">
         Apply rules to existing transactions
       </h2>
       <p className="mb-3 text-xs text-muted">

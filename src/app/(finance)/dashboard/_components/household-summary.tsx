@@ -19,9 +19,9 @@ export type HouseholdSummaryRow = {
  */
 export function HouseholdSummary({ households }: { households: HouseholdSummaryRow[] }) {
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="household-heading">
+    <section className="slip p-4" aria-labelledby="household-heading">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="household-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+        <h2 id="household-heading" className="slip-label">
           Household Spaces
         </h2>
         <Link

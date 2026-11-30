@@ -209,15 +209,15 @@ export function ImportCsvForm({
 
   if (bankAccounts.length === 0) {
     return (
-      <p className="rounded-lg border border-border bg-surface p-4 text-sm text-muted">
+      <p className="slip p-4 text-sm text-muted">
         Add a bank account before importing a statement.
       </p>
     );
   }
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="import-heading">
-      <h2 id="import-heading" className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
+    <section className="slip p-4" aria-labelledby="import-heading">
+      <h2 id="import-heading" className="mb-1 slip-label">
         Import statement
       </h2>
       <p className="mb-3 text-xs text-muted">

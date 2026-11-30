@@ -150,7 +150,7 @@ export function AgentTelemetryTerminal() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Live activity</h2>
+        <h2 className="slip-label">Live activity</h2>
         <div className="flex items-center gap-2">
           <Badge variant={connection === "connected" ? "positive" : connection === "connecting" ? "neutral" : "critical"}>
             {connection === "connected" ? "Connected" : connection === "connecting" ? "Connecting…" : "Agent unreachable"}
@@ -189,7 +189,7 @@ export function AgentTelemetryTerminal() {
       )}
 
       {newestFirst.length > 0 && (
-        <div className="max-h-[32rem] overflow-y-auto rounded-lg border border-border bg-surface font-mono text-xs">
+        <div className="max-h-[32rem] overflow-y-auto slip font-mono text-xs">
           {newestFirst.map((event, index) => (
             <div
               key={`${event.timestamp}-${index}`}

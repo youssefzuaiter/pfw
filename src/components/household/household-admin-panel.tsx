@@ -238,8 +238,8 @@ export function HouseholdAdminPanel({
   if (myRole !== "OWNER") {
     const mine = members.find((m) => m.userId === myUserId);
     return (
-      <div className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-muted">Members</h2>
+      <div className="slip p-4">
+        <h2 className="mb-2 slip-label">Members</h2>
         <ul className="mb-3 flex flex-col gap-1">
           {members.map((member) => (
             <li key={member.userId} className="flex items-center gap-2 text-sm text-fg">
@@ -274,8 +274,8 @@ export function HouseholdAdminPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Household settings</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Household settings</h2>
 
         <form onSubmit={handleRenameSubmit} className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
@@ -394,8 +394,8 @@ export function HouseholdAdminPanel({
         {lifecycleError && <p className="mt-2 text-xs text-negative">{lifecycleError}</p>}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Members</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Members</h2>
         <ul className="flex flex-col gap-2">
           {members.map((member) => (
             <li key={member.userId} className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2 first:border-t-0 first:pt-0">
@@ -429,8 +429,8 @@ export function HouseholdAdminPanel({
         </ul>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Invite a member</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Invite a member</h2>
         <form onSubmit={handleInviteSubmit} className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <label htmlFor="invite-email" className="text-xs font-medium text-muted">
@@ -478,8 +478,8 @@ export function HouseholdAdminPanel({
       </section>
 
       {pendingInvites.length > 0 && (
-        <section className="rounded-lg border border-border bg-surface p-4">
-          <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Invites</h2>
+        <section className="slip p-4">
+          <h2 className="mb-3 slip-label">Invites</h2>
           <ul className="flex flex-col gap-2">
             {pendingInvites.map((invite) => (
               <li key={invite.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2 first:border-t-0 first:pt-0 text-sm">

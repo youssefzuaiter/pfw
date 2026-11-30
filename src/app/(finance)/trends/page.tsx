@@ -45,7 +45,7 @@ export default async function TrendsPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Spending trends</h1>
+        <h1 className="page-title">Spending trends</h1>
         <Link href="/review" className={linkClass}>
           Monthly review →
         </Link>
@@ -60,16 +60,16 @@ export default async function TrendsPage() {
       <ReportingRateNote className="text-xs text-muted" />
 
       {nothingYet ? (
-        <p className="rounded-lg border border-border bg-surface p-4 text-sm text-muted">
+        <p className="slip p-4 text-sm text-muted">
           There is no spending in the last six months yet. Import a statement to see how it changes.
         </p>
       ) : (
         <>
-          <section aria-labelledby="summary-heading" className="rounded-lg border border-border bg-surface p-4">
-            <h2 id="summary-heading" className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
+          <section aria-labelledby="summary-heading" className="slip p-4">
+            <h2 id="summary-heading" className="mb-2 slip-label">
               This month so far
             </h2>
-            <p className="font-tabular-figures text-3xl font-semibold tracking-tight text-fg">{view.thisMonthText}</p>
+            <p className="font-numeral text-3xl font-bold text-fg">{view.thisMonthText}</p>
             {hasHistory ? (
               <p className="text-sm text-muted">
                 Your usual by now is <span className="font-tabular-figures text-fg">{view.usualByNowText}</span>
@@ -89,8 +89,8 @@ export default async function TrendsPage() {
           </section>
 
           {hasHistory && (view.biggestRises.length > 0 || view.biggestFalls.length > 0) && (
-            <section aria-labelledby="changes-heading" className="rounded-lg border border-border bg-surface p-4">
-              <h2 id="changes-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+            <section aria-labelledby="changes-heading" className="slip p-4">
+              <h2 id="changes-heading" className="mb-3 slip-label">
                 Biggest changes
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -120,8 +120,8 @@ export default async function TrendsPage() {
             </section>
           )}
 
-          <section aria-labelledby="months-heading" className="rounded-lg border border-border bg-surface p-4">
-            <h2 id="months-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+          <section aria-labelledby="months-heading" className="slip p-4">
+            <h2 id="months-heading" className="mb-3 slip-label">
               Spending by month
             </h2>
             <ul className="flex flex-col gap-3">
@@ -141,8 +141,8 @@ export default async function TrendsPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="categories-heading" className="rounded-lg border border-border bg-surface p-4">
-            <h2 id="categories-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+          <section aria-labelledby="categories-heading" className="slip p-4">
+            <h2 id="categories-heading" className="mb-3 slip-label">
               By category
             </h2>
             <div className="hidden overflow-x-auto md:block">

@@ -21,11 +21,11 @@ export function MonthTotalsCard({
   noun: string;
 }) {
   return (
-    <section aria-labelledby={`${noun}-month-heading`} className="rounded-lg border border-border bg-surface p-4">
-      <h2 id={`${noun}-month-heading`} className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
+    <section aria-labelledby={`${noun}-month-heading`} className="slip p-4">
+      <h2 id={`${noun}-month-heading`} className="mb-2 slip-label">
         {title} in {totals.monthLabel}
       </h2>
-      <p className="font-tabular-figures text-3xl font-semibold tracking-tight text-fg">{totals.spent}</p>
+      <p className="font-numeral text-3xl font-bold text-fg">{totals.spent}</p>
       <p className="text-sm text-muted">
         {totals.spentCount === 0
           ? `No ${noun} charged yet this month.`

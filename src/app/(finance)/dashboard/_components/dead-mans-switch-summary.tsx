@@ -29,9 +29,9 @@ const STATUS_VARIANT: Record<NonNullable<DeadMansSwitchSummaryProps["status"]>, 
  */
 export function DeadMansSwitchSummary({ isSetUp, status }: DeadMansSwitchSummaryProps) {
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="dead-mans-switch-heading">
+    <section className="slip p-4" aria-labelledby="dead-mans-switch-heading">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="dead-mans-switch-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+        <h2 id="dead-mans-switch-heading" className="slip-label">
           Emergency Vault
         </h2>
         <Link

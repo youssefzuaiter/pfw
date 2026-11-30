@@ -16,7 +16,7 @@ const DEBOUNCE_MS = 400;
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="min-w-[10rem] flex-1">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+      <p className="slip-label">{label}</p>
       <p className="font-tabular-figures text-lg font-semibold text-fg">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
     </div>
@@ -170,10 +170,10 @@ export function TaxSimulator({ initialData }: { initialData: TaxSimulationRespon
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Simulated liability</p>
+            <p className="slip-label">Simulated liability</p>
             <p className="font-display text-2xl font-semibold text-fg">
               {formatAgorot(agorot(data.realizedThisYear.taxOwed.agorot))}{" "}
               <span className="text-sm font-normal text-muted">owed on gains realized so far this year</span>
@@ -222,8 +222,8 @@ export function TaxSimulator({ initialData }: { initialData: TaxSimulationRespon
         </ul>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Cost basis method &amp; tax profile</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Cost basis method &amp; tax profile</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
             <span className="text-xs font-medium text-muted">Cost basis method</span>
@@ -355,8 +355,8 @@ export function TaxSimulator({ initialData }: { initialData: TaxSimulationRespon
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Open tax lots</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Open tax lots</h2>
         {data.openLots.length === 0 ? (
           <p className="text-sm text-muted">No open positions.</p>
         ) : (
@@ -364,9 +364,9 @@ export function TaxSimulator({ initialData }: { initialData: TaxSimulationRespon
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Tax-loss harvesting radar</h2>
+          <h2 className="slip-label">Tax-loss harvesting radar</h2>
           {data.harvestCandidates.length > 0 && (
             <Badge variant="warning">
               ~{formatAgorot(agorot(data.harvestSummary.totalEstimatedTaxSavings.agorot))} potential savings

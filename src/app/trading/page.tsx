@@ -75,28 +75,28 @@ export default async function TradingPage({
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold text-fg">Trading</h1>
+        <h1 className="page-title">Trading</h1>
         <TradingNav active="desk" />
       </div>
 
-      <section className="flex flex-wrap gap-6 rounded-lg border border-border bg-surface p-4">
+      <section className="flex flex-wrap gap-6 slip p-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Unrealized P&amp;L</p>
+          <p className="slip-label">Unrealized P&amp;L</p>
           <p className={`font-tabular-figures text-lg font-semibold ${pnlClassName(totalUnrealized)}`}>
             {formatAgorot(agorot(Number(totalUnrealized)))}
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Realized P&amp;L</p>
+          <p className="slip-label">Realized P&amp;L</p>
           <p className={`font-tabular-figures text-lg font-semibold ${pnlClassName(totalRealized)}`}>
             {formatAgorot(agorot(Number(totalRealized)))}
           </p>
         </div>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted">{selectedSymbol}</h2>
+          <h2 className="slip-label">{selectedSymbol}</h2>
           <p className="font-tabular-figures text-lg font-semibold text-fg">
             {formatAgorot(priceBySymbol.get(selectedSymbol) ?? agorot(0))}
           </p>
@@ -119,8 +119,8 @@ export default async function TradingPage({
         </div>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Place order</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Place order</h2>
         <TradeForm symbols={symbols} defaultSymbol={selectedSymbol} />
       </section>
 
@@ -133,8 +133,8 @@ export default async function TradingPage({
        * the same convention `tax-lots-table.tsx`/`harvest-radar-list.tsx`
        * already use for the identical Decimal-quantity shape.
        */}
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Holdings</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Holdings</h2>
         {openHoldings.length === 0 ? (
           <p className="text-sm text-muted">No open positions.</p>
         ) : (
@@ -176,8 +176,8 @@ export default async function TradingPage({
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Trade blotter</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Trade blotter</h2>
         {trades.length === 0 ? (
           <p className="text-sm text-muted">No trades executed yet.</p>
         ) : (

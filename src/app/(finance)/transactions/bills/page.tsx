@@ -66,7 +66,7 @@ export default async function BillsPage({ searchParams }: { searchParams: Promis
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Bills</h1>
+        <h1 className="page-title">Bills</h1>
         <Link
           href="/transactions"
           className="rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted hover:bg-elevated-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -97,8 +97,8 @@ export default async function BillsPage({ searchParams }: { searchParams: Promis
 
       <RecurringCalendar calendar={calendar} basePath="/transactions/bills" currentMonthKey={resolveCalendarMonth(undefined, now)} noun="bills" />
 
-      <section aria-labelledby="coming-up-heading" className="rounded-lg border border-border bg-surface p-4">
-        <h2 id="coming-up-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section aria-labelledby="coming-up-heading" className="slip p-4">
+        <h2 id="coming-up-heading" className="mb-3 slip-label">
           Coming up in the next {UPCOMING_DAYS} days
         </h2>
         {upcoming.length === 0 ? (
@@ -118,8 +118,8 @@ export default async function BillsPage({ searchParams }: { searchParams: Promis
         )}
       </section>
 
-      <section aria-labelledby="your-bills-heading" className="rounded-lg border border-border bg-surface p-4">
-        <h2 id="your-bills-heading" className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
+      <section aria-labelledby="your-bills-heading" className="slip p-4">
+        <h2 id="your-bills-heading" className="mb-3 slip-label">
           Added by you ({manualItems.length})
         </h2>
         {manualItems.length === 0 ? (

@@ -62,7 +62,7 @@ export function DebtPaymentMatchesPanel({ rows }: { rows: DebtPaymentMatchRow[] 
 
   if (done) {
     return (
-      <section role="status" className="rounded-lg border border-border bg-surface p-4 text-sm text-fg">
+      <section role="status" className="slip p-4 text-sm text-fg">
         Recorded {done.applied} {done.applied === 1 ? "payment" : "payments"}.
         {done.skipped > 0 ? ` ${done.skipped} no longer matched and were left alone.` : ""}
       </section>
@@ -70,8 +70,8 @@ export function DebtPaymentMatchesPanel({ rows }: { rows: DebtPaymentMatchRow[] 
   }
 
   return (
-    <section aria-labelledby="debt-matches-heading" className="rounded-lg border border-border bg-surface p-4">
-      <h2 id="debt-matches-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+    <section aria-labelledby="debt-matches-heading" className="slip p-4">
+      <h2 id="debt-matches-heading" className="slip-label">
         Payments found in your transactions
       </h2>
       <p className="mt-1 text-sm text-muted">

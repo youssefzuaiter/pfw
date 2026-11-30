@@ -29,12 +29,12 @@ const SEVERITY_STYLES: Record<InsightSeverity, { dot: string; label: string }> =
 export function AttentionFeed({ insights, className }: { insights: readonly Insight[]; className?: string }) {
   return (
     <section
-      className={`flex h-full flex-col rounded-lg border border-border bg-surface p-4 ${className ?? ""}`}
+      className={`flex h-full flex-col slip p-4 ${className ?? ""}`}
       aria-labelledby="attention-feed-heading"
     >
       <h2
         id="attention-feed-heading"
-        className="mb-3 flex-shrink-0 text-xs font-medium uppercase tracking-wide text-muted"
+        className="mb-3 flex-shrink-0 slip-label"
       >
         Attention feed
       </h2>

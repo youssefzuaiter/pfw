@@ -27,7 +27,7 @@ function Stat({
 }) {
   return (
     <div className="min-w-[8rem] flex-1">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+      <p className="slip-label">{label}</p>
       <p className={`font-tabular-figures text-lg font-semibold ${tone ?? "text-fg"}`}>{value}</p>
       {hint && <p className="font-tabular-figures text-xs text-muted">{hint}</p>}
     </div>
@@ -48,7 +48,7 @@ export function PortfolioSummary({
   trailingDividendIncome: Agorot;
 }) {
   return (
-    <section className="flex flex-wrap gap-6 rounded-lg border border-border bg-surface p-4">
+    <section className="flex flex-wrap gap-6 slip p-4">
       <Stat label="Market value" value={formatAgorot(totals.totalMarketValue)} />
       <Stat
         label="Total return"

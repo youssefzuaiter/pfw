@@ -71,10 +71,10 @@ export default async function DebtsPage({
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-4 md:px-6">
-      <h1 className="font-display text-xl font-semibold text-fg">Debts</h1>
+      <h1 className="page-title">Debts</h1>
       <ReportingRateNote />
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <CreateDebtForm />
       </section>
 
@@ -103,7 +103,7 @@ export default async function DebtsPage({
           const summary = summarizePayoff(schedule);
 
           return (
-            <li key={debt.id} className="rounded-lg border border-border bg-surface p-4">
+            <li key={debt.id} className="slip p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="flex flex-wrap items-center gap-2 font-medium text-fg">
@@ -158,8 +158,8 @@ export default async function DebtsPage({
       </ul>
 
       {comparison && (
-        <section className="rounded-lg border border-border bg-surface p-4">
-          <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Avalanche vs. snowball</h2>
+        <section className="slip p-4">
+          <h2 className="mb-3 slip-label">Avalanche vs. snowball</h2>
           <form method="GET" className="mb-4 flex items-end gap-3">
             <div className="flex flex-col gap-1">
               <label htmlFor="extra-budget" className="text-xs font-medium text-muted">

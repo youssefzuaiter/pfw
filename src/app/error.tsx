@@ -37,7 +37,7 @@ export default function RouteError({
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-4 py-16 md:px-6">
-      <h1 className="font-display text-xl font-semibold text-fg">Something went wrong on this screen</h1>
+      <h1 className="page-title">Something went wrong on this screen</h1>
       <p className="text-sm text-muted">
         Your data is safe and nothing was changed. This screen failed to render — you can retry it, or head back to
         the dashboard.

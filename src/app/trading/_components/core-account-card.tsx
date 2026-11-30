@@ -25,7 +25,7 @@ function Money({ money, primaryClassName }: { money: CoreMoney; primaryClassName
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-[8rem] flex-1">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+      <p className="slip-label">{label}</p>
       {children}
     </div>
   );
@@ -39,8 +39,8 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
 export function CoreAccountCard({ account }: { account: CoreAccountView }) {
   const change = account.dayChange;
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="core-account-heading">
-      <h2 id="core-account-heading" className="text-sm font-medium uppercase tracking-wide text-muted">
+    <section className="flex flex-col gap-3 slip p-4" aria-labelledby="core-account-heading">
+      <h2 id="core-account-heading" className="slip-label">
         Account
       </h2>
       <div className="flex flex-wrap gap-6">

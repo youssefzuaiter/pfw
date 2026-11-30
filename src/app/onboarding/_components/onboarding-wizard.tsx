@@ -109,7 +109,7 @@ export function OnboardingWizard({
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="font-display text-xl font-semibold text-fg">Set up PFW</h1>
+        <h1 className="page-title">Set up PFW</h1>
         <button
           type="button"
           onClick={handleSkipClick}
@@ -135,7 +135,7 @@ export function OnboardingWizard({
       </ol>
 
       {step === 1 ? (
-        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 slip p-4">
           <h2 id="onboarding-step-heading" className="text-sm font-semibold text-fg">
             Which currency do you want to see your totals in?
           </h2>
@@ -164,7 +164,7 @@ export function OnboardingWizard({
       ) : null}
 
       {step === 2 ? (
-        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 slip p-4">
           <h2 id="onboarding-step-heading" className="text-sm font-semibold text-fg">
             Add your first account
           </h2>
@@ -186,7 +186,7 @@ export function OnboardingWizard({
       ) : null}
 
       {step === 3 ? (
-        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+        <section aria-labelledby="onboarding-step-heading" className="flex flex-col gap-3 slip p-4">
           <h2 id="onboarding-step-heading" className="text-sm font-semibold text-fg">
             Bring in your transactions
           </h2>

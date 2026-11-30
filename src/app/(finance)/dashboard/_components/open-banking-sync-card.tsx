@@ -11,9 +11,9 @@ import type { OpenBankingSyncData } from "../../../../server/analytics/build-ope
  */
 export function OpenBankingSyncCard({ data }: { data: OpenBankingSyncData }) {
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="open-banking-sync-heading">
+    <section className="slip p-4" aria-labelledby="open-banking-sync-heading">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="open-banking-sync-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+        <h2 id="open-banking-sync-heading" className="slip-label">
           Open Banking Sync
         </h2>
         <Link

@@ -35,7 +35,7 @@ export default async function RecentlyDeletedPage() {
     <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-fg">Recently deleted</h1>
+          <h1 className="page-title">Recently deleted</h1>
           <p className="mt-1 text-sm text-muted">
             Deleted transactions are kept, not erased. They are left out of every total until you restore them.
           </p>
@@ -51,7 +51,7 @@ export default async function RecentlyDeletedPage() {
       {importBanners.map((batch) => (
         <section
           key={batch.importBatchId}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4"
+          className="flex flex-wrap items-center justify-between gap-3 slip p-4"
         >
           <div>
             <h2 className="text-sm font-medium text-fg">Statement import · {batch.count} rows deleted</h2>
@@ -65,7 +65,7 @@ export default async function RecentlyDeletedPage() {
         </section>
       ))}
 
-      <section className="rounded-lg border border-border bg-surface">
+      <section className="slip">
         {rows.length === 0 ? (
           <p className="p-6 text-center text-sm text-muted">Nothing has been deleted.</p>
         ) : (

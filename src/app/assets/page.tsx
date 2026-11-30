@@ -87,7 +87,7 @@ export default async function AssetsPage() {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-4 md:px-6">
-      <h1 className="font-display text-xl font-semibold text-fg">Assets</h1>
+      <h1 className="page-title">Assets</h1>
       <ReportingRateNote />
 
       <section aria-labelledby="bank-accounts-heading" className="flex flex-col gap-4">
@@ -110,7 +110,7 @@ export default async function AssetsPage() {
           </p>
         )}
 
-        <div className="rounded-lg border border-border bg-surface p-4">
+        <div className="slip p-4">
           <CreateBankAccountForm />
         </div>
 
@@ -120,7 +120,7 @@ export default async function AssetsPage() {
 
         <ul className="flex flex-col gap-3">
           {bankAccountsWithIls.map((account) => (
-            <li key={account.id} className="rounded-lg border border-border bg-surface p-4">
+            <li key={account.id} className="slip p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-medium text-fg">
@@ -168,7 +168,7 @@ export default async function AssetsPage() {
           </p>
         )}
 
-        <div className="rounded-lg border border-border bg-surface p-4">
+        <div className="slip p-4">
           <CreateAssetForm />
         </div>
 
@@ -178,7 +178,7 @@ export default async function AssetsPage() {
           {assets.map((asset) => {
             const freshness = deriveValuationFreshness(asset.valuedAt, now);
             return (
-              <li key={asset.id} className="rounded-lg border border-border bg-surface p-4">
+              <li key={asset.id} className="slip p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-medium text-fg">
@@ -230,7 +230,7 @@ export default async function AssetsPage() {
           </p>
         )}
 
-        <div className="rounded-lg border border-border bg-surface p-4">
+        <div className="slip p-4">
           <AddWalletForm />
         </div>
 

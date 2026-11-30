@@ -18,8 +18,8 @@ export default async function ResetPasswordPage({ params }: { params: Promise<{ 
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-lg border border-border bg-surface p-6">
-        <h1 className="font-display text-xl font-semibold text-fg">Set a new password</h1>
+      <div className="w-full max-w-sm slip p-6">
+        <h1 className="page-title">Set a new password</h1>
         <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
         <ResetPasswordForm token={token} />
       </div>

@@ -183,7 +183,7 @@ export function RunwayForecastChart({
   }, []);
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-4">
+    <div className="slip p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-muted">
           30-day forecast: if the last 90 days repeat

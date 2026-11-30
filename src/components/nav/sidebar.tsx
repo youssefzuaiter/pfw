@@ -82,7 +82,7 @@ export function Sidebar() {
         {!collapsed && (
           <Link
             href="/dashboard"
-            className="rounded-md font-display text-lg font-semibold tracking-tight text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-md font-caps text-lg font-semibold tracking-[0.3em] text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             PFW
           </Link>
@@ -106,8 +106,8 @@ export function Sidebar() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               title={collapsed ? item.label : undefined}
-              className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                active ? "bg-elevated text-accent" : "text-muted hover:bg-elevated-hover hover:text-fg"
+              className={`flex items-center gap-3 rounded-md border-l-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                active ? "border-accent bg-elevated text-accent" : "border-transparent text-muted hover:bg-elevated-hover hover:text-fg"
               } ${collapsed ? "justify-center" : ""}`}
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -121,8 +121,8 @@ export function Sidebar() {
           href="/settings"
           aria-current={settingsActive ? "page" : undefined}
           title={collapsed ? "Settings" : undefined}
-          className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-            settingsActive ? "bg-elevated text-accent" : "text-muted hover:bg-elevated-hover hover:text-fg"
+          className={`flex items-center gap-3 rounded-md border-l-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            settingsActive ? "border-accent bg-elevated text-accent" : "border-transparent text-muted hover:bg-elevated-hover hover:text-fg"
           } ${collapsed ? "justify-center" : ""}`}
         >
           <Settings className="h-5 w-5 shrink-0" aria-hidden="true" />

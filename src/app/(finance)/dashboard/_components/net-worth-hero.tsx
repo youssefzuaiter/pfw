@@ -14,12 +14,12 @@ type HistoryPoint = { date: Date; netWorth: Agorot };
 export function NetWorthHero({ netWorth, history }: { netWorth: NetWorth; history: readonly HistoryPoint[] }) {
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="net-worth-heading">
-      <h2 id="net-worth-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+    <section className="slip p-4" aria-labelledby="net-worth-heading">
+      <h2 id="net-worth-heading" className="slip-label">
         Net worth
       </h2>
       <div className="mt-2 flex flex-wrap items-baseline gap-3">
-        <p className="font-tabular-figures text-4xl font-semibold tracking-tight text-fg">
+        <p className="font-numeral text-4xl font-bold text-fg">
           <ReportingAmount value={netWorth.netWorth} />
         </p>
         <NetWorthChange current={netWorth.netWorth} first={history[0] ?? null} days={history.length} />

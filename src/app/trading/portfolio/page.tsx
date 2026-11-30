@@ -25,14 +25,14 @@ export default async function PortfolioPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold text-fg">Portfolio</h1>
+        <h1 className="page-title">Portfolio</h1>
         <TradingNav active="portfolio" />
       </div>
 
       <PortfolioSummary totals={data.totals} trailingDividendIncome={data.trailingDividendIncome} />
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Allocation</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Allocation</h2>
         {data.allocation.length === 0 ? (
           <p className="text-sm text-muted">No open positions to allocate.</p>
         ) : (
@@ -40,9 +40,9 @@ export default async function PortfolioPage() {
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Positions</h2>
+          <h2 className="slip-label">Positions</h2>
           <CurrencyToggle />
         </div>
         {data.rows.length === 0 ? (
@@ -61,8 +61,8 @@ export default async function PortfolioPage() {
         )}
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Open cost basis by acquisition date</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Open cost basis by acquisition date</h2>
         <PortfolioCostBasisChart points={costBasisPoints} />
         <p className="mt-2 text-xs text-muted">
           Cumulative cost basis of currently-open lots, grouped by when each was acquired — not a historical
@@ -71,9 +71,9 @@ export default async function PortfolioPage() {
         </p>
       </section>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted">Upcoming dividends</h2>
+          <h2 className="slip-label">Upcoming dividends</h2>
           {data.upcomingPayouts.length > 0 && (
             <Badge variant="neutral">
               {data.upcomingPayouts.length} scheduled

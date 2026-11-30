@@ -42,7 +42,7 @@ export default async function TransactionRulesPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-fg">Transaction rules</h1>
+          <h1 className="page-title">Transaction rules</h1>
           <p className="mt-1 text-sm text-muted">
             Deterministic rules run first, on both CSV import and manual entry — before the automatic categorization
             engine ever sees a transaction.
@@ -56,16 +56,16 @@ export default async function TransactionRulesPage() {
         </Link>
       </div>
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">New rule</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">New rule</h2>
         <CreateRuleForm categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
       </section>
 
       <ApplyRulesPanel />
       <CategorySuggestionsPanel />
 
-      <section className="rounded-lg border border-border bg-surface p-4">
-        <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">Rules ({rules.length})</h2>
+      <section className="slip p-4">
+        <h2 className="mb-3 slip-label">Rules ({rules.length})</h2>
         {rules.length === 0 ? (
           <p className="text-sm text-muted">No rules yet — every transaction goes straight to the categorization engine.</p>
         ) : (

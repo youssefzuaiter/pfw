@@ -59,9 +59,9 @@ export function LiquidityRunwayCard({
   const percent = runwayDays === null ? 100 : Math.min(100, (runwayDays / TARGET_RUNWAY_DAYS) * 100);
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-labelledby="liquidity-runway-heading">
+    <section className="slip p-4" aria-labelledby="liquidity-runway-heading">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="liquidity-runway-heading" className="text-xs font-medium uppercase tracking-wide text-muted">
+        <h2 id="liquidity-runway-heading" className="slip-label">
           Liquidity Runway
         </h2>
         <Badge variant={health.badge} pulse={health.badge === "critical"}>

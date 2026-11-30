@@ -58,7 +58,7 @@ export default async function GoalsPage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
-      <h1 className="font-display text-xl font-semibold text-fg">Goals</h1>
+      <h1 className="page-title">Goals</h1>
       <ReportingRateNote />
 
       <SecureNotesPanel
@@ -69,7 +69,7 @@ export default async function GoalsPage() {
         legacyNoteCount={legacyNoteCount}
       />
 
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="slip p-4">
         <CreateGoalForm />
       </section>
 
@@ -88,7 +88,7 @@ export default async function GoalsPage() {
           });
 
           return (
-            <li key={goal.id} className="rounded-lg border border-border bg-surface p-4">
+            <li key={goal.id} className="slip p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="flex flex-wrap items-center gap-2 font-medium text-fg">

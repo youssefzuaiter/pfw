@@ -42,7 +42,7 @@ export default async function TransfersPage() {
     <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-4 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-fg">Transfers between your accounts</h1>
+          <h1 className="page-title">Transfers between your accounts</h1>
           <p className="mt-1 text-sm text-muted">
             Moving money between your own accounts is not income or spending. Mark both halves as a transfer and every total leaves them out. They stay in your list.
           </p>

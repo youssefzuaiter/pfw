@@ -148,7 +148,7 @@ export function PhoneAlertsPanel({ initial }: { initial: PhoneAlertSettingsView 
   );
 
   return (
-    <section aria-labelledby="phone-alerts-heading" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+    <section aria-labelledby="phone-alerts-heading" className="flex flex-col gap-3 slip p-4">
       <div>
         <h3 id="phone-alerts-heading" className="text-sm font-semibold text-fg">
           Phone alerts
