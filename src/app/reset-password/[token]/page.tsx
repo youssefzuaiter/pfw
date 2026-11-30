@@ -1,3 +1,4 @@
+import { AuthNote } from "../../../components/auth/auth-note";
 import { ResetPasswordForm } from "./_components/reset-password-form";
 
 export const instant = false;
@@ -17,12 +18,8 @@ export default async function ResetPasswordPage({ params }: { params: Promise<{ 
   const { token } = await params;
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm slip p-6">
-        <h1 className="page-title">Set a new password</h1>
-        <p className="mt-1 text-sm text-muted">PFW — personal finance</p>
-        <ResetPasswordForm token={token} />
-      </div>
-    </div>
+    <AuthNote title="Set a new password" subtitle="Choose one you haven’t used here before.">
+      <ResetPasswordForm token={token} />
+    </AuthNote>
   );
 }

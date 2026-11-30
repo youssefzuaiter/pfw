@@ -28,6 +28,14 @@ test.describe("sign-up is closed", () => {
     await page.goto("/login");
     await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Register" })).toHaveCount(0);
+
+    // The sign-in and reset pages sit in the same banknote frame; scan them too.
+    const login = await new AxeBuilder({ page }).analyze();
+    expect(login.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    await page.goto("/forgot-password");
+    await expect(page.getByRole("heading", { level: 1, name: "Reset your password" })).toBeVisible();
+    const reset = await new AxeBuilder({ page }).analyze();
+    expect(reset.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
 
   test("the route refuses a well-formed request from the site itself, and no account is created", async ({

@@ -10713,6 +10713,27 @@ repeated class strings were swapped for them mechanically (~76 files).
   the shared classes (they keep their own layouts); the concept's "paper
   slip" columns and per-screen layout changes are not built.
 
+## 3wwww. Signed-out pages as the Note (ad hoc)
+
+Login, register, forgot-password, reset-password and verify-email were plain
+`.slip` cards after §3vvvv. They now sit in one frame,
+`src/components/auth/auth-note.tsx` (a server component; only its canvas is
+client code): the Safe-to-Spend note's printed face, double rule and engraved
+rosette, the app name in engraved capitals, a numeral-face gold title, and the
+page's links in a ruled footer. Each page keeps its one `<h1>` and every button
+name, so the e2e flows that sign in through the UI were unchanged.
+
+- Fixed on the way: links used `text-accent-ink`, a class no token defines, so
+  they rendered in the inherited colour. They use `text-accent` now.
+- The passkey button gets an engraving-coloured edge (the border token is
+  nearly the note colour, so it had no visible edge).
+- Verified: typecheck, lint, tests; `registration-closed.spec.ts` now also
+  scans `/login` and `/forgot-password` with axe, and the onboarding and
+  account-deletion specs (which sign in through the form) pass. Looked at login,
+  the closed-sign-up page and forgot-password at desktop and phone width.
+- Not looked at: the open-sign-up form (sign-up is closed locally; its fields
+  are unchanged) and the reset and verify pages (same frame).
+
 ## 4. Design system (Phase 0)
 
 - **Tokens** (`src/app/globals.css`; originally light/dark each authored
